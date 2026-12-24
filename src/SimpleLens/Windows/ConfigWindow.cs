@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 kudryavka
 
+using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
 using SimpleLens.Core.Localization;
@@ -39,7 +40,10 @@ internal sealed class ConfigWindow : Window
         changed |= ImGui.Checkbox(text.AreaIcon, ref area);
         changed |= ImGui.Checkbox(text.Combo, ref combo);
         ImGui.EndDisabled();
-        ImGui.TextDisabled(text.ShiftHint);
+
+        // 補足だと分かるよう少し抑えつつ、無効な文字の色より明るくする。
+        var colors = ImGui.GetStyle().Colors;
+        ImGui.TextColored(Vector4.Lerp(colors[(int)ImGuiCol.TextDisabled], colors[(int)ImGuiCol.Text], 0.6f), text.ShiftHint);
         if (changed)
         {
             (configuration.Enabled, configuration.ShowAreaIcon, configuration.ShowCombo) = (enabled, area, combo);
