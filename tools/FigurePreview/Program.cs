@@ -28,7 +28,7 @@ foreach (var size in new[] { 44f, 64f, 128f })
     html.Append($"<h3>範囲アイコン {size}px</h3>");
     foreach (var shape in new[] { AreaShape.Circle, AreaShape.Cone, AreaShape.Rectangle, AreaShape.Donut })
     {
-        foreach (int? targets in new int?[] { 1, 2, 3, null })
+        foreach (int? targets in new int?[] { 1, 2, 3, 4, null })
         {
             var canvas = new SvgCanvas();
             new AreaIcon(shape, targets, true).Paint(canvas, Vector2.Zero, size, 1);
@@ -36,7 +36,7 @@ foreach (var size in new[] { 44f, 64f, 128f })
         }
     }
 
-    foreach (int? targets in new int?[] { 1, 2, 3, null })
+    foreach (int? targets in new int?[] { 1, 2, 3, 4, null })
     {
         var canvas = new SvgCanvas();
         new AreaIcon(AreaShape.Circle, targets, false).Paint(canvas, Vector2.Zero, size, 1);
@@ -73,6 +73,7 @@ static string Sample()
     {
         (AreaShape.Circle, 1, false, "敵中心の円・1体から<br>Circle on target, 1+"),
         (AreaShape.Circle, 3, true, "自分中心の円・3体から<br>Circle on self, 3+"),
+        (AreaShape.Circle, 4, true, "自分中心の円・4体から<br>Circle on self, 4+"),
         (AreaShape.Cone, 2, true, "扇・2体から<br>Cone, 2+"),
         (AreaShape.Rectangle, 3, true, "直線・3体から<br>Line, 3+"),
     })

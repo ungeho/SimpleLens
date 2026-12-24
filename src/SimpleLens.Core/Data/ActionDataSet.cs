@@ -8,8 +8,26 @@ using SimpleLens.Core.Areas;
 namespace SimpleLens.Core.Data;
 
 /// <param name="Shape">データを作ったときの形状。ゲームの値から求めた形状と違えば、表示しない。</param>
-/// <param name="Targets">この数以上の敵がいれば使う、という目安(1〜3)。判断が難しければ null にし、形状だけを示す。</param>
-public sealed record AreaEntry(uint Id, string Name, AreaShape Shape, int? Targets = null);
+/// <param name="Targets">この数以上の敵がいれば使う、という目安(1〜4)。判断が難しければ null にし、形状だけを示す。</param>
+/// <param name="Levels">目安が <paramref name="Targets"/> と違う有効レベルの区間。低い順で、重ならない。</param>
+public sealed record AreaEntry(uint Id, string Name, AreaShape Shape, int? Targets = null, IReadOnlyList<LevelTargets>? Levels = null)
+{
+    /// <summary>描ける点の数の上限。</summary>
+    public const int MaxTargets = 4;
+
+    public int? TargetsAt(int level) => Levels?.FirstOrDefault(l => l.From <= level && level <= l.To)?.Targets ?? Targets;
+
+    internal bool IsValid =>
+        Id != 0
+        && Targets is null or (>= 1 and <= MaxTargets)
+        && Shape is AreaShape.Circle or AreaShape.Cone or AreaShape.Rectangle or AreaShape.Donut
+        && (Levels is null || (Targets != null && Levels.Count > 0
+            && Levels.All(l => l.From >= 1 && l.From <= l.To && l.Targets is >= 1 and <= MaxTargets && l.Targets != Targets)
+            && Levels.Zip(Levels.Skip(1)).All(p => p.First.To < p.Second.From)));
+}
+
+/// <summary>有効レベルの区間(両端を含む)と、そこでの対象数の目安。</summary>
+public sealed record LevelTargets(int From, int To, int Targets);
 
 /// <summary>コンボの手順。分岐は、分岐ごとに1本の手順を並べて表す。</summary>
 /// <param name="Routes">手順 → 段 → アップグレードの系列(習得レベルの低い順)。</param>
@@ -59,7 +77,7 @@ public sealed class ActionDataSet
             throw new InvalidDataException("schemaVersion に対応していない");
         }
 
-        if (file.Areas.FirstOrDefault(a => a.Id == 0 || a.Targets is < 1 or > 3 || a.Shape is not (AreaShape.Circle or AreaShape.Cone or AreaShape.Rectangle or AreaShape.Donut)) is { } area)
+        if (file.Areas.FirstOrDefault(a => !a.IsValid) is { } area)
         {
             throw new InvalidDataException($"範囲の指定が不正: {area.Id}");
         }

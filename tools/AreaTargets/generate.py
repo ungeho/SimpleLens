@@ -28,6 +28,7 @@ JOBS = {
     38: "踊り子", 39: "リーパー", 40: "賢者", 41: "ヴァイパー", 42: "ピクトマンサー", 43: "魔獣使い",
 }
 BLUE_MAGE = 36
+MAX_TARGETS = 4  # AreaEntry.MaxTargets と同じ
 
 
 def load(path):
@@ -35,13 +36,13 @@ def load(path):
 
 
 def level_rows(path):
-    """「レベルごとの変化」の表の行を (規則, 下限Lv, 上限Lv, 単体, 範囲) で返す。"""
+    """「レベルごとの変化」の表の行を (規則, 下限Lv, 上限Lv, 単体, 範囲, 範囲が上回る対象数) で返す。"""
     text = path.read_text(encoding="utf-8").split("\n## レベルごとの変化")[1].split("\n## ")[0]
     for line in text.splitlines():
         cells = [c.strip() for c in line.split("|")[1:-1]]
         if cells and cells[0].startswith("`"):
             low, high = map(int, cells[1].split("〜"))
-            yield cells[0].strip("`"), low, high, cells[2], cells[3]
+            yield cells[0].strip("`"), low, high, cells[2], cells[3], cells[5]
 
 
 def series_ids(node):
@@ -54,11 +55,11 @@ def series_ids(node):
 
 
 def compare(lens, names):
-    """技 → 有効レベルの区間ごとの (下限, 上限, 規則, 単体側の威力, 範囲側の1体あたりの威力)。値は比を取るためだけに使う。"""
+    """技 → 有効レベルの区間ごとの (下限, 上限, 規則, 単体側の威力, 範囲側の1体目の威力, 2体目以降の威力)。値は比を取るためだけに使う。"""
     data, rules = lens / "docs/data", lens / "src/ActionLens.Core/Data"
     result = {}
     owners = {r["id"]: {i for step in r["candidate"] for i in step["series"]} for r in load(rules / "comparison-rules.json")["rules"] if r["kind"] == "targetCount"}
-    for rule, low, high, single, area in level_rows(data / f"comparison_summary_{VERSION}.md"):
+    for rule, low, high, single, area, wins in level_rows(data / f"comparison_summary_{VERSION}.md"):
         # 威力が1つずつ書かれた均一威力の組だけを使う。減衰どうしや、威力のない技を含む組は使わない。
         pattern = r"(.+?) (\d+)(?:\(\d+回の合計\))?"
         s, a = re.fullmatch(pattern, single), re.fullmatch(pattern, area)
@@ -66,21 +67,59 @@ def compare(lens, names):
         if not s or not (a or fall):
             continue
         name, value = (a or fall)[1], int((a or fall)[2])
-        two = value * 2 if a else value * (100 + int(fall[3])) / 100
+        rest = value if a else value * int(fall[3]) / 100
         ids = [i for i in owners[rule] if names.get(i) == name]
         assert len(ids) == 1, (rule, name)
-        result.setdefault(ids[0], []).append((low, high, rule, int(s[2]), two / 2))
+        result.setdefault(ids[0], []).append(checked((low, high, rule, int(s[2]), value, rest), wins))
     combos = {r["id"]: r for r in load(rules / "combo-rules.json")["rules"]}
-    for rule, low, high, single, area in level_rows(data / f"combo_summary_{VERSION}.md"):
+    for rule, low, high, single, area, wins in level_rows(data / f"combo_summary_{VERSION}.md"):
         def average(cell):
             return max(int(t) / int(n) for t, n in re.findall(r"= (\d+)/(\d+)=", cell))
         for i in set(series_ids(combos[rule]["area"])):
-            result.setdefault(i, []).append((low, high, rule, average(single), average(area)))
+            result.setdefault(i, []).append(checked((low, high, rule, average(single), average(area), average(area)), wins))
     return result
 
 
 def ratio(band, targets=2):
-    return band[4] * targets / band[3]
+    return (band[4] + band[5] * (targets - 1)) / band[3]
+
+
+def break_even(band):
+    """範囲の側が初めて上回る対象数。"""
+    return next(n for n in range(1, 100) if ratio(band, n) > 1 + 1e-9)
+
+
+def checked(band, wins):
+    """ここで計算した対象数が、ActionLens の表の値と同じことを確かめる。"""
+    # 単体の手順が2通りある行は、値も2つ並ぶ。威力の高いほうと比べるので、多いほうを使う。
+    assert break_even(band) == max(map(int, re.findall(r"(\d+)体以上", wins))), (band, wins)
+    return band
+
+
+# ActionLens と同じ「僅差」。差が、大きいほうの2%以下。
+CLOSE = 0.98
+
+
+def is_clear(band):
+    """1体少ないと下回り、その数から上回る。どちらも僅差や同値ではない。"""
+    n = break_even(band)
+    return ratio(band, n - 1) < CLOSE and 1 / ratio(band, n) < CLOSE
+
+
+def raised(bands, level, conditional):
+    """有効レベルごとの、4体以上の目安。区間 [下限, 上限, 対象数] で返す。"""
+    result = []
+    for at in range(level, 101):
+        here = [b for b in bands if b[0] <= at <= b[1]]
+        counts = {break_even(b) for b in here}
+        if len(counts) != 1 or (n := counts.pop()) < 4 or not all(is_clear(b) for b in here) or any(b[2] in conditional for b in here):
+            continue
+        assert n <= MAX_TARGETS, f"{n}点の配置がない。AreaIcon に加える: {here}"
+        if result and result[-1][1] == at - 1 and result[-1][2] == n:
+            result[-1][1] = at
+        else:
+            result.append([at, at, n])
+    return result
 
 
 def main():
@@ -116,7 +155,8 @@ def main():
     def usable(i):
         return sorted(b for b in bands.get(i, []) if b[1] >= areas[i]["classJobLevel"])
 
-    decided, basis = {}, {}
+    conditional = decisions["conditional"]
+    decided, basis, levels = {}, {}, {}
     for i in targets_of:
         used = usable(i)
         if i in individual:
@@ -129,6 +169,10 @@ def main():
             decided[i] = 2 if ratio(worst) >= 1.1 - 1e-9 else 3
             last = min((b for b in used if b[1] == max(x[1] for x in used)), key=ratio)
             basis[i] = f"比較 {last[2]}: 2体で{ratio(last) * 100 - 100:+.0f}%(Lv{last[0]}〜{last[1]})"
+            if decided[i] == 3 and (up := raised(used, areas[i]["classJobLevel"], conditional)):
+                levels[i] = up
+    stale = set(conditional) - {b[2] for i in targets_of for b in usable(i) if break_even(b) >= 4}
+    assert not stale, f"4体以上にならない比較が conditional にある: {stale}"
 
     # actions.json。形式を保つため、areas の部分だけを差し替える。
     path = ROOT / "src/SimpleLens.Core/Data/actions.json"
@@ -138,6 +182,8 @@ def main():
         row = {"id": i, "name": names[i], "shape": targets_of[i]["shape"]}
         if decided[i] is not None:
             row["targets"] = decided[i]
+        if i in levels:
+            row["levels"] = [{"from": a, "to": b, "targets": n} for a, b, n in levels[i]]
         rows.append("    " + json.dumps(row, ensure_ascii=False))
     replaced, count = re.subn(r'("areas": \[\n).*?(\n  \])', lambda m: m[1] + ",\n".join(rows) + m[2], text, count=1, flags=re.S)
     assert count == 1
@@ -155,7 +201,9 @@ def main():
         return " / ".join(JOBS[j] for j in advanced)
 
     def dots(i):
-        return "なし" if decided[i] is None else str(decided[i])
+        if decided[i] is None:
+            return "なし"
+        return str(decided[i]) + "".join(f"(Lv{a}〜{b} は{n})" for a, b, n in levels.get(i, []))
 
     def label(i):
         return f"{names[i]} ({i})"
@@ -166,6 +214,17 @@ def main():
     def falloff(i):
         return "あり" if any(c["remainingRatio"] is not None for c in potency[i]["components"]) else ""
 
+    def kept(i, rule, part):
+        if rule in conditional:
+            return conditional[rule]
+        if note(i) and "効果中" in note(i):
+            return note(i)
+        others = sorted({b[2] for b in usable(i) for p in part if b[2] != rule and b[0] <= p[1] and b[1] >= p[0] and break_even(b) != break_even(p)})
+        if others:
+            return "ほかの比較(" + "、".join(f"`{o}`" for o in others) + ")では対象数が違う"
+        assert all(abs(ratio(b, 3) - 1) < 1e-9 for b in part), (i, rule)
+        return "3体で同じ威力"
+
     order = sorted(targets_of, key=lambda i: (list(JOBS.values()).index(job(i).split(" / ")[0]), areas[i]["classJobLevel"], i))
     doc = [
         "# 範囲攻撃の対象一覧", "",
@@ -174,7 +233,8 @@ def main():
         "| 赤い点 | 意味 | 決め方 |", "|---|---|---|",
         "| 1 | 単体戦でも普段使う | 選び分ける単体技がないか、単体戦でも使う目的がある。1件ずつ指定した |",
         "| 2 | 2体から明確に有利 | 使えるすべてのレベルで、2体に当てた威力が単体側より10%以上高い |",
-        "| 3 | その他の範囲攻撃 | 上のどちらでもない。理論上は4体以上からの技も含む |",
+        "| 3 | その他の範囲攻撃 | 上のどちらでもない。理論上は4体以上でも、同じ威力、僅差、条件で変わる技を含む |",
+        "| 4 | 4体から明確に有利 | 3 の技のうち、現在の有効レベルで、3体では単体側を下回り、4体から上回る。どちらも差が2%を超え、条件に左右されない |",
         "| なし | 判断が難しい | 形だけを出す |", "",
         "「比較」は、説明文の威力による理論値(コンボは1GCDあたりの平均)。「個別」は、規則だけで決めず1件ずつ判断した技。",
         "「単体でも使う」は、比較の資料と技の性質からの判断で、実戦の記録では確かめていない。",
@@ -184,13 +244,25 @@ def main():
     ]
     for value in (1, 2, 3, None):
         doc.append(f"| 赤い点 {'なし' if value is None else value} | {sum(d == value for d in decided.values())} |")
+    doc.append(f"| 赤い点 3 のうち、レベルによって4になる | {len(levels)} |")
     for shape, name in SHAPES.items():
         doc.append(f"| {name} | {sum(e['shape'] == shape for e in targets_of.values())} |")
     for origin, name in ORIGINS.items():
         doc.append(f"| 発生位置: {name} | {sum(e['origin'] == origin for e in targets_of.values())} |")
-    doc += ["", "## 例外と注意", "", "### 個別に判断した技", "", "| ジョブ | 技 | 点 | 理由 |", "|---|---|---|---|"]
+    doc += ["", "## 赤い点4つになる技", "",
+            "差は、説明文の威力(コンボは1GCDあたりの平均)による、範囲側と単体側の比較。表にないレベルでは3点のまま。", "",
+            "| ジョブ | 技 | 4点のレベル | 比較 | 3体での差 | 4体での差 | ほかのレベル(上回る対象数) |", "|---|---|---|---|---|---|---|"]
+    for i in order:
+        for low, high, n in levels.get(i, []):
+            inside = [b for b in usable(i) if b[0] <= high and b[1] >= low]
+            outside = [b for b in usable(i) if b not in inside]
+            doc.append(f"| {job(i)} | {label(i)} | {low}〜{high} | {'、'.join(f'`{b[2]}`' for b in inside)} | "
+                       + " | ".join("、".join(f"{ratio(b, k) * 100 - 100:+.0f}%" for b in inside) for k in (n - 1, n)) + " | "
+                       + ("、".join(f"Lv{max(b[0], areas[i]['classJobLevel'])}〜{b[1]}({break_even(b)}体)" for b in outside) or "—") + " |")
+    doc += ["", "5体以上から明確に有利な技はなかった。理論値で5体以上になる比較は、次の表のとおり、どれも条件で対象数が変わる。",
+            "", "## 例外と注意", "", "### 個別に判断した技", "", "| ジョブ | 技 | 点 | 理由 |", "|---|---|---|---|"]
     doc += [f"| {job(i)} | {label(i)} | {dots(i)} | {note(i)} |" for i in order if i in individual]
-    doc += ["", "### 条件やレベルで目安が変わる技など", "", "点の数はレベルや状態では変えない。", "", "| ジョブ | 技 | 点 | 注意 |", "|---|---|---|---|"]
+    doc += ["", "### 条件やレベルで目安が変わる技など", "", "点の数は状態では変えない。レベルで変えるのは、上の4点の技だけ。", "", "| ジョブ | 技 | 点 | 注意 |", "|---|---|---|---|"]
     doc += [f"| {job(i)} | {label(i)} | {dots(i)} | {note(i)} |" for i in order if i not in individual and note(i)]
     doc += ["", "### 赤い点3つのうち、2体でも単体側を上回るレベルがある技", "",
             "差が10%未満か、ほかのレベルでは10%に届かないので3にした。", "", "| ジョブ | 技 | 2体で上回るレベル(差) | それ以外 |", "|---|---|---|---|"]
@@ -206,13 +278,13 @@ def main():
                 part = [b for b in used if b[2] == rule]
                 if any(ratio(b) > 1 for b in part):
                     doc.append(f"| {job(i)} | {label(i)} `{rule}` | {ranges([b for b in part if ratio(b) > 1])} | {ranges([b for b in part if ratio(b) <= 1])} |")
-    doc += ["", "### 3体でも単体側を上回らないレベルがある技", "", "「その他」の3にした。理論値では、もう少し多い敵が必要になる。", "",
-            "| ジョブ | 技 | 上回らないレベル(3体での差) |", "|---|---|---|"]
+    doc += ["", "### 3体でも単体側を上回らないレベルがある技", "", "理論値では、もう少し多い敵が必要になるが、4点の条件を満たさないので3にした。", "",
+            "| ジョブ | 技 | 上回らないレベル(3体での差、上回る対象数) | 3にした理由 |", "|---|---|---|---|"]
     for i in order:
         for rule in sorted({b[2] for b in usable(i)}):
-            part = [b for b in usable(i) if b[2] == rule and ratio(b, 3) <= 1]
+            part = [b for b in usable(i) if b[2] == rule and break_even(b) >= 4 and not any(low <= b[1] and high >= b[0] for low, high, _ in levels.get(i, []))]
             if decided[i] == 3 and part:
-                doc.append(f"| {job(i)} | {label(i)} `{rule}` | " + "、".join(f"Lv{b[0]}〜{b[1]}({ratio(b, 3) * 100 - 100:+.0f}%)" for b in part) + " |")
+                doc.append(f"| {job(i)} | {label(i)} `{rule}` | " + "、".join(f"Lv{b[0]}〜{b[1]}({ratio(b, 3) * 100 - 100:+.0f}%、{break_even(b)}体)" for b in part) + f" | {kept(i, rule, part)} |")
     doc += ["", "### 形状・発生位置を補正した技", "", "ゲームデータの値だけでは決まらず、ActionLens の補正データを使う技。ゲームデータが変わって補正が合わなくなれば、アイコンは出ず公式の表示になる。", "",
             "| ジョブ | 技 | 形状 | 発生位置 | 未確認の項目 |", "|---|---|---|---|---|"]
     unverified = {"shape": "形状", "radius": "半径", "width": "幅"}

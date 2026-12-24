@@ -476,7 +476,7 @@ internal sealed unsafe class TooltipController : IDisposable
             action.RowId, action.CastType, action.Range, action.EffectRange, action.XAxisModifier,
             action.TargetArea, action.CanTargetSelf, action.CanTargetParty, action.CanTargetHostile, action.IsPvP);
         var effect = areas.Resolve(raw, level).Primary;
-        return effect.Shape == entry.Shape ? AreaIcon.Create(effect, entry.Targets) : null;
+        return effect.Shape == entry.Shape ? AreaIcon.Create(effect, entry.TargetsAt(level)) : null;
     }
 
     private bool CanUse(LuminaAction? action, int level) =>

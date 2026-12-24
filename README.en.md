@@ -23,10 +23,11 @@ For area attacks, the top right of the tooltip shows the shape: circle, cone, li
 | 1 | Used normally even against a single enemy |
 | 2 | From 2 enemies |
 | 3 | From about 3 enemies (for groups) |
+| 4 | From 4 enemies (at 3, it does not reach the single-target option) |
 | None | Hard to give a number |
 
 > [!IMPORTANT]
-> The number of targets is **a simple guideline, not the result of strict optimization**. It is based on the potencies in the descriptions and is a single value that does not change with level or situation. Some actions need four or more enemies to beat the single-target option. The size of the shape and the angle of a cone do not represent actual dimensions.
+> The number of targets is **a simple guideline, not the result of strict optimization**. It is based on the potencies in the descriptions and does not change with buffs or other circumstances. Only eight actions, such as the Warrior's Decimate (Lv. 94 and above), show four dots, and they switch between three and four with your current level, including level sync. Actions whose number depends on conditions stay at three, even if they sometimes need four or more enemies. The size of the shape and the angle of a cone do not represent actual dimensions.
 
 ### Combo order
 

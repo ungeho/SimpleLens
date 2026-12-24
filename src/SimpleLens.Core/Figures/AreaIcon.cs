@@ -16,7 +16,7 @@ public interface IFigureCanvas
 }
 
 /// <summary>範囲の形と、対象数の目安を示す赤い点。大きさや角度は、実際の寸法を表さない。</summary>
-/// <param name="Targets">点の数(1〜3)。null なら形だけを描く。</param>
+/// <param name="Targets">点の数(1〜4)。null なら形だけを描く。</param>
 /// <param name="ShowSelf">自分が範囲の起点か。</param>
 public sealed record AreaIcon(AreaShape Shape, int? Targets, bool ShowSelf)
 {
@@ -46,20 +46,26 @@ public sealed record AreaIcon(AreaShape Shape, int? Targets, bool ShowSelf)
         (_, null) => [],
         (AreaShape.Cone, 1) => [new(50, 40)],
         (AreaShape.Cone, 2) => [new(34, 40), new(66, 40)],
-        (AreaShape.Cone, _) => [new(50, 22), new(32, 42), new(68, 42)],
+        (AreaShape.Cone, 3) => [new(50, 22), new(32, 42), new(68, 42)],
+        (AreaShape.Cone, _) => [new(50, 21), new(27, 35), new(73, 35), new(50, 50)],
         (AreaShape.Rectangle, 1) => [new(50, 42)],
         (AreaShape.Rectangle, 2) => [new(50, 28), new(50, 58)],
-        (AreaShape.Rectangle, _) => [new(50, 19), new(50, 43), new(50, 67)],
+        (AreaShape.Rectangle, 3) => [new(50, 19), new(50, 43), new(50, 67)],
+
+        // 1列では点が重なるので、点の大きさを保って左右にずらす。
+        (AreaShape.Rectangle, _) => [new(44, 16), new(56, 34.5f), new(44, 53), new(56, 71.5f)],
 
         // 対象を中心とする円は、中央の点が対象、残りが周りの敵。
         (AreaShape.Circle, 1) when !ShowSelf => [Center],
         (AreaShape.Circle, 2) when !ShowSelf => [Center, new(50, 21)],
-        (AreaShape.Circle, _) when !ShowSelf => [Center, new(25, 66), new(75, 66)],
+        (AreaShape.Circle, 3) when !ShowSelf => [Center, new(25, 66), new(75, 66)],
+        (AreaShape.Circle, _) when !ShowSelf => [Center, new(50, 21), new(25, 66), new(75, 66)],
 
         // 円の中心に自分がいるときや、中心が空いているドーナツでは、中央を避ける。
         (_, 1) => [new(50, 22)],
         (_, 2) => [new(26, 36), new(74, 36)],
-        (_, _) => [new(50, 21), new(25, 65), new(75, 65)],
+        (_, 3) => [new(50, 21), new(25, 65), new(75, 65)],
+        (_, _) => [new(29, 29), new(71, 29), new(29, 71), new(71, 71)],
     };
 
     /// <summary>範囲の輪郭。凸多角形。</summary>

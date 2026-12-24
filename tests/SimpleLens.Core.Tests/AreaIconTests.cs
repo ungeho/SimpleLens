@@ -17,7 +17,7 @@ public class AreaIconTests
             var data = new TheoryData<AreaShape, int, bool>();
             foreach (var shape in new[] { AreaShape.Circle, AreaShape.Cone, AreaShape.Rectangle, AreaShape.Donut })
             {
-                for (var targets = 1; targets <= 3; targets++)
+                for (var targets = 1; targets <= AreaEntry.MaxTargets; targets++)
                 {
                     data.Add(shape, targets, true);
                     data.Add(shape, targets, false);
@@ -48,6 +48,7 @@ public class AreaIconTests
     [InlineData(1)]
     [InlineData(2)]
     [InlineData(3)]
+    [InlineData(4)]
     public void TargetCenteredCircle_HasDotAtCenterAndIsSymmetric(int targets)
     {
         var dots = new AreaIcon(AreaShape.Circle, targets, false).Dots;
@@ -62,6 +63,34 @@ public class AreaIconTests
         Assert.Equal([new(50, 22)], new AreaIcon(AreaShape.Circle, 1, true).Dots);
         Assert.Equal([new(26, 36), new(74, 36)], new AreaIcon(AreaShape.Circle, 2, true).Dots);
         Assert.Equal([new(50, 21), new(25, 65), new(75, 65)], new AreaIcon(AreaShape.Circle, 3, true).Dots);
+    }
+
+    /// <summary>4点でも、点と縁の大きさは3点までと同じで、後から描く縁が前の赤い丸を隠さない。</summary>
+    [Theory]
+    [InlineData(AreaShape.Circle, true)]
+    [InlineData(AreaShape.Circle, false)]
+    [InlineData(AreaShape.Cone, true)]
+    [InlineData(AreaShape.Rectangle, true)]
+    [InlineData(AreaShape.Donut, true)]
+    public void FourDots_KeepSizeAndDoNotCoverEachOther(AreaShape shape, bool showSelf)
+    {
+        var three = Discs(3);
+        var four = Discs(4);
+        Assert.Equal(3, three.Count(d => d.Red));
+        Assert.Equal(4, four.Count(d => d.Red));
+        Assert.Single(three.Concat(four).Where(d => d.Red).Select(d => MathF.Round(d.Radius, 2)).Distinct());
+        for (var i = 0; i < four.Count; i++)
+        {
+            Assert.All(four.Take(i).Where(d => d.Red && four[i].Center != d.Center), d =>
+                Assert.True(Vector2.Distance(d.Center, four[i].Center) >= d.Radius + four[i].Radius - 0.01f, $"{d.Center} が {four[i].Center} に隠れる"));
+        }
+
+        List<(Vector2 Center, float Radius, bool Red)> Discs(int targets)
+        {
+            var canvas = new DiscRecorder();
+            new AreaIcon(shape, targets, showSelf).Paint(canvas, Vector2.Zero, 44, 1);
+            return canvas.Discs;
+        }
     }
 
     [Fact]
@@ -79,6 +108,33 @@ public class AreaIconTests
         var entry = ActionDataSet.LoadEmbedded().Areas[id];
         Assert.Equal(entry.Shape, effect.Shape);
         Assert.Equal(new AreaIcon(AreaShape.Circle, targets, true), AreaIcon.Create(effect, entry.Targets));
+    }
+
+    private sealed class DiscRecorder : IFigureCanvas
+    {
+        public List<(Vector2 Center, float Radius, bool Red)> Discs { get; } = [];
+
+        public void FillConvex(ReadOnlySpan<Vector2> points, Vector4 color)
+        {
+            // 点は20角形。範囲の塗りは半透明なので除く。
+            if (points.Length != 20 || color.W < 0.8f)
+            {
+                return;
+            }
+
+            var center = Vector2.Zero;
+            foreach (var point in points)
+            {
+                center += point / points.Length;
+            }
+
+            center = new(MathF.Round(center.X, 2), MathF.Round(center.Y, 2));
+            Discs.Add((center, Vector2.Distance(center, points[0]), color is { X: > 0.9f, Y: < 0.5f }));
+        }
+
+        public void Polyline(ReadOnlySpan<Vector2> points, bool closed, Vector4 color, float thickness)
+        {
+        }
     }
 
     /// <summary>凸多角形の辺までの最短距離。外なら負。</summary>
