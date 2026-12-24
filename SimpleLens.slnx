@@ -1,0 +1,15 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/SimpleLens/SimpleLens.csproj" />
+    <Project Path="src/SimpleLens.Core/SimpleLens.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SimpleLens.Core.Tests/SimpleLens.Core.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/FigurePreview/FigurePreview.csproj" />
+  </Folder>
+</Solution>
