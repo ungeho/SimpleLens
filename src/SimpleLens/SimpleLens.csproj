@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>0.1.0.0</Version>
+    <!-- マニフェスト項目(DalamudPackager がビルド時に SimpleLens.json を生成する) -->
+    <Author>kudryavka</Author>
+    <Name>SimpleLens</Name>
+    <Punchline>スキルの範囲・対象数の目安とコンボの順番を、Tooltip にアイコンで表示 / Shows area shape, suggested targets and combo order as icons in tooltips.</Punchline>
+    <Description>スキルの Tooltip の長い説明文を、範囲攻撃の形と対象数の目安、コンボの順番を示すアイコンに置き換えます。Shift キーを押している間は公式の Tooltip に戻ります。/simplelens で設定を開きます。
+対象数は厳密な最適化の結果ではなく、簡易的な目安です。ActionLens が有効な間は、自動で表示を止めます。自動操作はせず、敵の攻撃の予兆も表示しません。
+
+SimpleLens replaces the long description in action tooltips with icons: the shape of an area attack, a suggested number of targets, and the order of a combo. Hold Shift to see the official tooltip. Type /simplelens to open the settings.
+The number of targets is a simple guideline, not strict optimization. SimpleLens stops its display while ActionLens is enabled. It does not automate anything, and it does not show enemy attack telegraphs.</Description>
+    <!-- プラグイン一覧の地球儀が開く、このプラグインの開発リポジトリ。共通配布リポジトリではない。 -->
+    <RepoUrl>https://github.com/ungeho/SimpleLens</RepoUrl>
+    <IconUrl>https://raw.githubusercontent.com/ungeho/SimpleLens/main/images/icon.png</IconUrl>
+    <Tags>action;tooltip;skill;combo;range</Tags>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- 配布物(zip)に、ライセンスと第三者の表示を入れる。 -->
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD_PARTY_NOTICES.md" Link="THIRD_PARTY_NOTICES.md" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\SimpleLens.Core\SimpleLens.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Dalamud の自動再読み込みは SimpleLens.dll の更新だけを見る。データや図形だけを変えたときも読み込み直すよう、更新日時をそろえる。 -->
+  <Target Name="TouchPluginForReload" AfterTargets="CopyFilesToOutputDirectory" Inputs="$(OutDir)SimpleLens.Core.dll" Outputs="$(OutDir)$(TargetFileName)">
+    <Touch Files="$(OutDir)$(TargetFileName)" />
+  </Target>
+</Project>
