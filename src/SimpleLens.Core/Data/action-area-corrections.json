@@ -1,0 +1,1088 @@
+{
+  "schemaVersion": 1,
+  "actions": [
+    {
+      "actionId": 2270,
+      "nameJa": "土遁の術",
+      "nameEn": "Doton",
+      "expectedRaw": {
+        "castType": 7,
+        "range": 0,
+        "effectRange": 5,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "unverified",
+              "source": "Action 2270",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "selfPlaced",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 2270 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "EffectRange 5 を半径と解釈した。説明文に数値はない",
+              "verification": "unverified",
+              "source": "Action 2270 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 3639,
+      "nameJa": "ソルトアース",
+      "nameEn": "Salted Earth",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 5,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "origin",
+              "value": "selfPlaced",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 3639 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 7418,
+      "nameJa": "フレイムスロアー",
+      "nameEn": "Flamethrower",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 0,
+        "effectRange": 12,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "cone",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 7418 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "selfFront",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 7418 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 12,
+              "reason": "EffectRange 12 を扇形の半径と解釈した。説明文に数値はない",
+              "verification": "unverified",
+              "source": "Action 7418 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "開き角はゲームデータにも説明文にもない"
+      ]
+    },
+    {
+      "actionId": 7429,
+      "nameJa": "エンキンドル・バハムート",
+      "nameEn": "Enkindle Bahamut",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 7429 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 7429 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "ペットが実行する 7449 の値",
+              "verification": "relatedActionData",
+              "source": "Action 7449 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "relatedActionId",
+              "value": 7449,
+              "reason": "効果を発生させるアクション",
+              "verification": "relatedActionData",
+              "source": "Action 7449",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 7439,
+      "nameJa": "アーサリースター",
+      "nameEn": "Earthly Star",
+      "expectedRaw": {
+        "castType": 7,
+        "range": 30,
+        "effectRange": 20,
+        "xAxisModifier": 0,
+        "targetArea": true
+      },
+      "effects": [],
+      "unresolved": [
+        "再使用時・時間経過時の効果(7440、7441)の EffectRange は 20 で、設置時の値と一致する"
+      ]
+    },
+    {
+      "actionId": 8324,
+      "nameJa": "ステラデトネーション",
+      "nameEn": "Stellar Detonation",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 20,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "origin",
+              "value": "petOrObject",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 8324 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 16004,
+      "nameJa": "テクニカルフィニッシュ",
+      "nameEn": "Technical Finish",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 15,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "party-buff",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16004 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "self",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16004 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 30,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16004 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 16193,
+      "nameJa": "シングル・テクニカルフィニッシュ",
+      "nameEn": "Single Technical Finish",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 15,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "party-buff",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16193 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "self",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16193 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 30,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16193 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 16194,
+      "nameJa": "ダブル・テクニカルフィニッシュ",
+      "nameEn": "Double Technical Finish",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 15,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "party-buff",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16194 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "self",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16194 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 30,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16194 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 16195,
+      "nameJa": "トリプル・テクニカルフィニッシュ",
+      "nameEn": "Triple Technical Finish",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 15,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "party-buff",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16195 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "self",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16195 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 30,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16195 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 16196,
+      "nameJa": "クワッド・テクニカルフィニッシュ",
+      "nameEn": "Quadruple Technical Finish",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 0,
+        "effectRange": 15,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "party-buff",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16196 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "self",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16196 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 30,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16196 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 16516,
+      "nameJa": "エンキンドル・フェニックス",
+      "nameEn": "Enkindle Phoenix",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16516 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 16516 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "ペットが実行する 16518 の値",
+              "verification": "relatedActionData",
+              "source": "Action 16518 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "relatedActionId",
+              "value": 16518,
+              "reason": "効果を発生させるアクション",
+              "verification": "relatedActionData",
+              "source": "Action 16518",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 18880,
+      "nameJa": "土遁の術",
+      "nameEn": "Doton",
+      "expectedRaw": {
+        "castType": 7,
+        "range": 0,
+        "effectRange": 5,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "unverified",
+              "source": "Action 18880",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "selfPlaced",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 18880 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "EffectRange 5 を半径と解釈した。説明文に数値はない",
+              "verification": "unverified",
+              "source": "Action 18880 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 24318,
+      "nameJa": "プネウマ",
+      "nameEn": "Pneuma",
+      "expectedRaw": {
+        "castType": 4,
+        "range": 25,
+        "effectRange": 25,
+        "xAxisModifier": 4,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "heal",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 24318 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "self",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 24318 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 20,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 24318 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25755,
+      "nameJa": "ソルト・アンド・ダーク",
+      "nameEn": "Salt and Darkness",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 0,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "relatedActionData",
+              "source": "Action 3639",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "petOrObject",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25755 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "ソルトアース(3639)の範囲に従う",
+              "verification": "relatedActionData",
+              "source": "Action 3639 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "relatedActionId",
+              "value": 3639,
+              "reason": "効果を発生させるアクション",
+              "verification": "relatedActionData",
+              "source": "Action 3639",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25774,
+      "nameJa": "残影鎌鼬",
+      "nameEn": "Phantom Kamaitachi",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 20,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25774 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25774 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25774 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25776,
+      "nameJa": "幻影野槌",
+      "nameEn": "Hollow Nozuchi",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 100,
+        "effectRange": 5,
+        "xAxisModifier": 0,
+        "targetArea": true
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "origin",
+              "value": "petOrObject",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25776 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25805,
+      "nameJa": "サモン・イフリート",
+      "nameEn": "Summon Ifrit",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "minLevel": 50,
+          "fields": [
+            {
+              "field": "shape",
+              "value": "cone",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25805 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "petOrObject",
+              "reason": "召喚したエギが対象に接近して実行する",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25805 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25805 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ],
+      "unresolved": [
+        "開き角はゲームデータにも説明文にもない"
+      ]
+    },
+    {
+      "actionId": 25806,
+      "nameJa": "サモン・タイタン",
+      "nameEn": "Summon Titan",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "minLevel": 50,
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25806 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "petOrObject",
+              "reason": "召喚したエギが対象に接近して実行する",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25806 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25806 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25807,
+      "nameJa": "サモン・ガルーダ",
+      "nameEn": "Summon Garuda",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25807 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25807 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25807 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25838,
+      "nameJa": "サモン・イフリートII",
+      "nameEn": "Summon Ifrit II",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25838 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25838 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25838 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25839,
+      "nameJa": "サモン・タイタンII",
+      "nameEn": "Summon Titan II",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25839 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25839 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25839 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 25840,
+      "nameJa": "サモン・ガルーダII",
+      "nameEn": "Summon Garuda II",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25840 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25840 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 25840 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 34681,
+      "nameJa": "スタープリズム",
+      "nameEn": "Star Prism",
+      "expectedRaw": {
+        "castType": 2,
+        "range": 25,
+        "effectRange": 5,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "heal",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 34681 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 34681 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 30,
+              "reason": "公式の説明文から半径を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 34681 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 36998,
+      "nameJa": "エンキンドル・ソルバハムート",
+      "nameEn": "Enkindle Solar Bahamut",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 0,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 36998 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 36998 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 5,
+              "reason": "ペットが実行する 36999 の値",
+              "verification": "relatedActionData",
+              "source": "Action 36999 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "relatedActionId",
+              "value": 36999,
+              "reason": "効果を発生させるアクション",
+              "verification": "relatedActionData",
+              "source": "Action 36999",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "actionId": 44891,
+      "nameJa": "さいごのいちげき",
+      "nameEn": "Parting Blow",
+      "expectedRaw": {
+        "castType": 1,
+        "range": 25,
+        "effectRange": 8,
+        "xAxisModifier": 0,
+        "targetArea": false
+      },
+      "effects": [
+        {
+          "key": "primary",
+          "fields": [
+            {
+              "field": "shape",
+              "value": "circle",
+              "reason": "公式の説明文から形を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 44891 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "origin",
+              "value": "target",
+              "reason": "公式の説明文から発生位置を判断した",
+              "verification": "gameDescription",
+              "source": "ActionTransient 44891 Description (ja)",
+              "gameVersion": "2026.11.25.0000.0000"
+            },
+            {
+              "field": "radius",
+              "value": 8,
+              "reason": "EffectRange 8 を半径と解釈した。説明文に数値はない",
+              "verification": "unverified",
+              "source": "Action 44891 EffectRange",
+              "gameVersion": "2026.11.25.0000.0000"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

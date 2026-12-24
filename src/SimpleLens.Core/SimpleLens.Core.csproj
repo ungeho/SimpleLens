@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dalamud・Lumina に依存しない処理。ゲームなしでテストできる。 -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageLicenseExpression>AGPL-3.0-or-later</PackageLicenseExpression>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\action-area-corrections.json" LogicalName="SimpleLens.Core.Data.action-area-corrections.json" />
+    <EmbeddedResource Include="Data\actions.json" LogicalName="SimpleLens.Core.Data.actions.json" />
+    <InternalsVisibleTo Include="SimpleLens.Core.Tests" />
+  </ItemGroup>
+</Project>
