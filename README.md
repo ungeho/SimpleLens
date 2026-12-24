@@ -8,9 +8,6 @@ FINAL FANTASY XIV 用の [Dalamud](https://github.com/goatcorp/Dalamud) プラ�
 
 自動操作はしません。敵の攻撃の範囲や予兆も表示しません。
 
-> [!NOTE]
-> 公開準備中です。v0.1.0 の公開までは、下の方法で導入できません。
-
 ![表示の見本](docs/images/sample.png)
 
 > 画像は、プラグインと同じ描画処理で作った見本です。番号の四角には、ゲーム内ではアクションのアイコンが入ります。

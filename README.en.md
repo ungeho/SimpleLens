@@ -8,9 +8,6 @@ A [Dalamud](https://github.com/goatcorp/Dalamud) plugin for FINAL FANTASY XIV. I
 
 It does not automate anything, and it does not show enemy attack areas or telegraphs.
 
-> [!NOTE]
-> Not released yet. The installation steps below will work once v0.1.0 is published.
-
 ![Sample of the display](docs/images/sample.png)
 
 > This sample was drawn with the plugin's own drawing code. In game, action icons appear in place of the numbered squares.
